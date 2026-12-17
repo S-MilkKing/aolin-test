@@ -1,0 +1,246 @@
+.mood-app {
+  background: #f6f3f6;
+  --ink: color-mix(in srgb, var(--accent) 63%, #4a1428);
+}
+.night .mood-app {
+  background: #201e26;
+  --ink: color-mix(in srgb, var(--accent) 62%, white);
+}
+.mood-app .phone-content {
+  padding: 10px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.mood-app .phone-content > * {
+  flex-shrink: 0;
+}
+.mood-hero {
+  border-radius: 22px;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--sky) 65%, white),
+    color-mix(in srgb, var(--sky) 18%, #fff8f2)
+  );
+  color: #352328;
+  padding: 8px 0 19px;
+  text-align: center;
+}
+.buddy {
+  width: 100%;
+  height: 165px;
+}
+.buddy-body {
+  animation: float-in 0.44s ease-out;
+  transform-origin: 170px 164px;
+}
+.mood-hero h2 {
+  font-size: 23px;
+  padding: 0 14px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.feelings {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+.feelings button,
+.letter {
+  background: var(--panel);
+  border-radius: 16px;
+  box-shadow: 0 3px 10px #65373c08;
+}
+.feelings button {
+  height: 89px;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 17px;
+}
+.feelings button span {
+  font-size: 32px;
+  line-height: 1.25;
+  transition: transform 0.18s;
+}
+.feelings button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--panel) 89%, var(--accent));
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.feelings button[aria-pressed="true"] span {
+  transform: scale(1.12);
+}
+.letter {
+  padding: 17px 18px;
+  min-height: 163px;
+}
+.letter div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.letter div span {
+  margin-left: auto;
+  color: inherit;
+  font-weight: 400;
+  font-size: 14px;
+}
+.letter p {
+  margin-top: 10px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.letter .idle {
+  opacity: 0.68;
+}
+.writing:after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  vertical-align: -2px;
+  background: var(--accent);
+  animation: blink 0.7s steps(2) infinite;
+}
+.reply-control {
+  height: 48px;
+  border-radius: 30px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1.5px solid var(--accent);
+  font-size: 17px;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes float-in {
+  0% {
+    transform: scale(0.92);
+  }
+  55% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buddy-body,
+  .writing:after {
+    animation: none;
+  }
+  .feelings button span {
+    transition: none;
+  }
+}
+.mood-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.save-mood {
+  background: var(--ink);
+  color: var(--panel);
+  border-color: transparent;
+}
+.save-mood:disabled {
+  background: color-mix(in srgb, var(--panel) 87%, var(--accent));
+  color: var(--ink);
+}
+.history-link,
+.history-item {
+  background: var(--panel);
+  border-radius: 17px;
+  box-shadow: 0 3px 10px #65373c08;
+}
+.history-link {
+  padding: 0 16px;
+  height: 61px;
+  gap: 10px;
+  font-size: 19px;
+}
+.history-link svg,
+.history-heading,
+.history-empty svg {
+  color: var(--ink);
+}
+.history-link small {
+  margin-left: auto;
+  opacity: 0.72;
+  font-size: 15px;
+  font-weight: 400;
+}
+.history-heading,
+.history-meta,
+.history-confirm {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.history-heading {
+  padding: 8px 4px;
+  font-weight: 600;
+}
+.history-empty {
+  margin: auto;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  font-size: 17px;
+}
+.history-empty strong {
+  font-size: 22px;
+}
+.history-empty p {
+  opacity: 0.74;
+}
+.history-item {
+  padding: 16px;
+}
+.history-item p {
+  font-size: 17px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+.history-meta > span {
+  font-size: 34px;
+}
+.history-meta strong {
+  font-size: 18px;
+}
+.history-meta time {
+  display: block;
+  opacity: 0.7;
+  font-size: 14px;
+}
+.history-meta button {
+  margin-left: auto;
+  padding: 10px;
+  opacity: 0.7;
+}
+.history-confirm {
+  margin-top: 14px;
+  border-top: 1px solid #8884;
+  padding-top: 12px;
+  font-size: 15px;
+}
+.history-confirm button {
+  padding: 5px;
+}
+.history-confirm button:first-child {
+  margin-left: auto;
+}
+.history-confirm button:last-child,
+.mood-error {
+  color: #bb3535;
+}
+.night .history-confirm button:last-child,
+.night .mood-error {
+  color: #ff9a9a;
+}

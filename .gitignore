@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.idea/
+*.local
+.env*
+*.log
+
+设计稿/
+应用风格参考/

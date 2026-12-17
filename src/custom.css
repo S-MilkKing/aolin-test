@@ -1,0 +1,136 @@
+.creation,
+.custom-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.creation strong {
+  margin-right: 8px;
+}
+.creation button,
+.custom-tools button {
+  font-size: 14px;
+  padding: 7px 14px;
+  border-radius: 24px;
+  background: #f6f5f4;
+  color: #615b56;
+  border: 1px solid transparent;
+}
+.creation button[aria-pressed="true"],
+.custom-tools button[aria-pressed="true"] {
+  background: #fff5ea;
+  color: #b34a00;
+  border-color: #ff9e49;
+}
+.custom-tools button:last-child {
+  margin-left: auto;
+  background: transparent;
+  padding-inline: 2px;
+}
+.field-help {
+  background: #fff8ef;
+  padding: 12px 16px;
+  border-radius: 12px;
+  line-height: 1.7;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.field-help code {
+  display: block;
+  font-size: 13px;
+  color: #8d4212;
+}
+.custom-cover {
+  display: grid;
+  place-items: center;
+  height: 216px;
+  font-size: 108px;
+  background:
+    radial-gradient(ellipse at center, #ffffff70, transparent 70%),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, currentColor 24%, white),
+      color-mix(in srgb, currentColor 8%, white)
+    );
+}
+.custom-cover svg {
+  filter: drop-shadow(0 7px 5px #c97c001c);
+}
+.custom-wait {
+  text-align: center;
+  padding-top: 92px;
+}
+.custom-wait .custom-cover {
+  background: none;
+}
+.custom-wait h2,
+.custom-play h2 {
+  font-size: 27px;
+  font-weight: 800;
+}
+.custom-wait p,
+.custom-play p {
+  font-size: 18px;
+  opacity: 0.75;
+  margin-top: 8px;
+  white-space: pre-wrap;
+}
+.custom-play {
+  padding: 8px 16px 28px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.custom-intro,
+.custom-result {
+  border-radius: 22px;
+  background: var(--panel);
+  padding: 0 18px 20px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #21150b08;
+}
+.custom-intro .custom-cover {
+  margin: 0 -18px 15px;
+  height: 186px;
+}
+.custom-result {
+  padding: 18px;
+  margin: 14px 0;
+  display: grid;
+  gap: 8px;
+  font-size: 19px;
+  white-space: pre-wrap;
+}
+.custom-result small {
+  opacity: 0.7;
+}
+.custom-actions {
+  display: grid;
+  gap: 12px;
+}
+.custom-actions button {
+  padding: 14px 20px;
+  border-radius: 32px;
+  font-size: 20px;
+  font-weight: 700;
+  transition: transform 0.15s;
+}
+.custom-actions button:active {
+  transform: scale(0.96);
+}
+@media (max-width: 520px) {
+  .creation strong {
+    width: 100%;
+  }
+  .creation button,
+  .custom-tools button {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 801px) {
+  .gameplay .custom-editor .codebox .cm-editor {
+    height: clamp(160px, calc(100dvh - 526px), 480px);
+  }
+}

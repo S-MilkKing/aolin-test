@@ -1,0 +1,135 @@
+.wheel-app {
+  background: #f3f2f7;
+}
+.night .wheel-app {
+  background: #201e26;
+}
+.wheel-nav {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  text-align: center;
+  padding: 0 14px;
+}
+.wheel-nav strong {
+  font-size: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wheel-nav button {
+  height: 36px;
+  background: var(--panel);
+  border-radius: 20px;
+}
+.wheel-hero,
+.wheel-result,
+.candidates {
+  margin: 10px 16px 0;
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: 0 3px 12px #21150b08;
+}
+.wheel-hero {
+  padding: 22px 0 17px;
+  background:
+    radial-gradient(ellipse at top, #fff9e4aa, transparent 70%),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--accent) 55%, white),
+      var(--accent)
+    );
+}
+.wheel-board {
+  position: relative;
+  width: 294px;
+  margin: auto;
+  filter: drop-shadow(0 7px 3px #80360242);
+}
+.rotor svg {
+  width: 100%;
+  display: block;
+}
+.pin {
+  position: absolute;
+  top: -13px;
+  left: calc(50% - 19px);
+  width: 38px;
+  height: 53px;
+  filter: drop-shadow(0 3px 2px #8c310a55);
+}
+.pin:before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #ff9171, #f83328 60%, #c71a12);
+  clip-path: polygon(0 0, 100% 0, 100% 20%, 55% 98%, 45% 98%, 0 20%);
+}
+.wheel-result {
+  text-align: center;
+  padding: 14px 18px 18px;
+  overflow-wrap: anywhere;
+}
+.wheel-result p {
+  font-size: 16px;
+  opacity: 0.72;
+}
+.wheel-result h2 {
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 4px 0 14px;
+  animation: reveal 0.32s ease-out;
+}
+.wheel-result button {
+  height: 51px;
+  border-radius: 26px;
+  width: 100%;
+  color: white;
+  font-size: 20px;
+  background: color-mix(in srgb, var(--accent) 86%, #6d2700);
+}
+.wheel-result button:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+.candidates {
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.candidates ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 10px;
+}
+.candidates li {
+  border-radius: 10px;
+  background: #89879013;
+  padding: 7px 10px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.candidates b {
+  font-size: 13px;
+  opacity: 0.65;
+  margin-right: 8px;
+}
+.candidates .winner {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+@keyframes reveal {
+  from {
+    opacity: 0.4;
+    transform: translateY(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel-result h2 {
+    animation: none;
+  }
+}
+.upright {
+  transform-origin: center;
+  transform-box: fill-box;
+}
