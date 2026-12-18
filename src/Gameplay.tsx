@@ -3,6 +3,7 @@ import { tones } from "./config";
 const JsonEditor = lazy(() => import("./JsonEditor"));
 import { Check, Plus, X, ArrowUp, ArrowDown } from "lucide-react";
 import { titles, useCreator, type Kind } from "./creator";
+import { covers } from "./model";
 
 export function Gameplay({ choose }: { choose: (kind: Kind) => void }) {
   const {
@@ -58,7 +59,7 @@ export function Gameplay({ choose }: { choose: (kind: Kind) => void }) {
                   onClick={() => choose(kind)}
                 >
                   <img
-                    src={kind === "mood" ? "/mood.png" : "/wheel.png"}
+                    src={covers[kind]}
                     alt=""
                   />
                   <span>

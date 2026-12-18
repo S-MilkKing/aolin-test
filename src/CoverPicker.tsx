@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { ImagePlus, RefreshCw } from "lucide-react";
 import { useCreator } from "./creator";
+import { covers } from "./model";
 import { Cover } from "./Custom";
 
 async function prepareCover(file: File) {
@@ -84,7 +85,7 @@ export function CoverPicker() {
             alt=""
             src={
               info.cover ??
-              (config.type === "mood" ? "/mood.png" : "/wheel.png")
+              covers[config.type === "mood" ? "mood" : "food-wheel"]
             }
           />
         ) : (

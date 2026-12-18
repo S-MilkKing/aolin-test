@@ -10,6 +10,11 @@ import {
   Clapperboard,
 } from "lucide-react";
 
+export const covers = {
+  mood: import.meta.env.BASE_URL + "mood.png",
+  "food-wheel": import.meta.env.BASE_URL + "wheel.png",
+};
+
 export const categories = [
   { label: "能力馆", Icon: Layers },
   { label: "游戏屋", Icon: Gamepad2 },

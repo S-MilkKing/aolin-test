@@ -30,7 +30,7 @@ import {
   Sun,
   Wifi,
 } from "lucide-react";
-import { iconFor, type BasicInfo } from "./model";
+import { covers, iconFor, type BasicInfo } from "./model";
 
 function Phone({
   playing,
@@ -143,7 +143,7 @@ function Phone({
                     <Cover info={info} />
                   ) : (
                     <img
-                      src={mood ? "/mood.png" : "/wheel.png"}
+                      src={covers[config.type]}
                       alt={mood ? "心情胶囊封面" : "美食转盘封面"}
                     />
                   )}
